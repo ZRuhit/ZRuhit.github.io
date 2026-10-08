@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zubayer Ruhit Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow column, a small mono label column on the left of each section (like a CV), no cards. */
+:root {
+  --bg: #f4f7f7;
+  --surface: #ffffff;
+  --fg: #0f1a1c;
+  --muted: #52646a;
+  --line: #d6e1e1;
+  --accent: #0b6e6e;
+  --accent-fg: #ffffff;
+  --accent-soft: #dff1ef;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1415;
+    --surface: #111d1f;
+    --fg: #e6f0ef;
+    --muted: #93a9a9;
+    --line: #213234;
+    --accent: #4fd1c0;
+    --accent-fg: #04201d;
+    --accent-soft: #12302f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1415;
+  --surface: #111d1f;
+  --fg: #e6f0ef;
+  --muted: #93a9a9;
+  --line: #213234;
+  --accent: #4fd1c0;
+  --accent-fg: #04201d;
+  --accent-soft: #12302f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  padding-inline: clamp(16px, 5vw, 40px);
+  padding-block: 0 56px;
+}
+.wrap { max-width: 960px; margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+/* Top bar */
+.nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding-block: 12px;
+}
+.brand { font-family: var(--font-display); font-weight: 700; color: var(--fg); text-decoration: none; }
+.nav ul { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.nav li a { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); text-decoration: none; }
+.nav li a:hover { color: var(--accent); }
+
+/* Hero */
+.hero { padding-block: clamp(40px, 8vw, 80px) clamp(32px, 5vw, 48px); }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 7vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.lede { margin-top: 20px; max-width: 58ch; font-size: 1.1875rem; color: var(--muted); }
+.lede strong { color: var(--fg); font-weight: 600; }
+.actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.ghost:hover { background: var(--accent-soft); filter: none; }
+.email-line { margin-top: 14px; font-family: var(--font-mono); font-size: 0.875rem; color: var(--muted); overflow-wrap: anywhere; }
+.email-line span { color: var(--fg); user-select: all; }
+
+/* Problem-solving figures */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px 24px;
+  padding-block: 24px;
+  border-block: 1px solid var(--line);
+}
+.figures dt { font-size: 0.875rem; color: var(--muted); order: 2; }
+.figures div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.figures dd {
+  order: 1;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sections */
+section { padding-block: clamp(32px, 5vw, 48px); border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: 0; }
+.row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px 32px; }
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  padding-top: 4px;
+}
+h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.3125rem; line-height: 1.25; letter-spacing: -0.01em; }
+.meta { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); }
+.entry { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.entry + .entry { margin-top: 32px; padding-top: 32px; border-top: 1px dashed var(--line); }
+.entry p, .entry li { max-width: 62ch; }
+.entry ul { display: flex; flex-direction: column; gap: 8px; }
+.entry li { padding-left: 18px; position: relative; }
+.entry li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 2px; background: var(--accent); }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 32px; }
+.skills h3 { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
+.skills p { max-width: none; }
+
+/* GitHub list */
+.repos li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding-block: 10px; border-top: 1px solid var(--line); max-width: none; padding-left: 0; }
+.repos li::before { display: none; }
+.repos li:first-child { border-top: 0; padding-top: 0; }
+.repos a { font-family: var(--font-mono); font-size: 0.9375rem; overflow-wrap: anywhere; }
+.repos .lang { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); }
+.repos .note { grid-column: 1 / -1; color: var(--muted); font-size: 0.9375rem; }
+.more { margin-top: 20px; }
+
+footer { padding-top: 24px; color: var(--muted); font-size: 0.875rem; }
+
+@media (max-width: 720px) {
+  .row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .label { padding-top: 0; }
+  body { font-size: 1rem; }
+}
+</style>
+
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Zubayer Ruhit</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <p class="eyebrow">CSE student · Islamic University of Technology</p>
+    <h1>Md Zubayer Haque Ruhit</h1>
+    <p class="lede">Final-year Computer Science and Engineering student who builds <strong>full-stack web apps</strong> and <strong>cross-platform mobile apps</strong> with MERN, Flutter, React Native and Spring Boot. I also solve problems on Codeforces and CodeChef.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/ZRuhit" target="_blank" rel="noopener">See my GitHub</a>
+      <button class="btn ghost" type="button" id="copy-email">Copy email</button>
+    </div>
+    <p class="email-line">Email: <span id="email-text">ruhithasan19@gmail.com</span> <span id="copy-status" role="status" aria-live="polite"></span></p>
+  </div>
+
+  <dl class="figures" aria-label="Problem solving">
+    <div><dt>Codeforces max rating</dt><dd>1056</dd></div>
+    <div><dt>Codeforces problems solved</dt><dd>250+</dd></div>
+    <div><dt>CodeChef max rating</dt><dd>1149</dd></div>
+    <div><dt>B.Sc. CSE at IUT</dt><dd>2022–26</dd></div>
+  </dl>
+
+  <section id="projects">
+    <div class="row">
+      <h2 class="label">Projects</h2>
+      <div>
+        <article class="entry">
+          <div class="head"><h3>Petty</h3><span class="meta">Industrial traineeship</span></div>
+          <p>A cross-platform app for pet adoption listings, lost-and-found reports, in-app messaging and user interaction. A machine-learning module re-identifies pets so lost and found reports can be matched.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Machine learning</span><span class="tag">Mobile</span></div>
+        </article>
+        <article class="entry">
+          <div class="head"><h3>SocialLoop</h3><span class="meta">React Native</span></div>
+          <p>A cross-platform social media app with dynamic content feeds, post creation and editing, messaging and user interactions. The screens are built from reusable mobile components so the interface stays consistent and easy to maintain.</p>
+          <div class="tags"><span class="tag">React Native</span><span class="tag">Mobile</span></div>
+        </article>
+        <article class="entry">
+          <div class="head"><h3>BLOGAPP</h3><span class="meta">MERN</span></div>
+          <p>A full-stack blog with unlimited scrolling, filters, categories and search.</p>
+          <div class="tags"><span class="tag">MongoDB</span><span class="tag">Express</span><span class="tag">React</span><span class="tag">Node.js</span></div>
+        </article>
+        <article class="entry">
+          <div class="head"><h3>JobSpring</h3><span class="meta">Team project</span></div>
+          <p>A career guidance and job portal that connects users with employment information and services. I built user interface components and selected REST API endpoints for the core workflows.</p>
+          <div class="tags"><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">REST API</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="row">
+      <h2 class="label">Experience</h2>
+      <div>
+        <article class="entry">
+          <div class="head"><h3>Industrial Trainee</h3><span class="meta">Dhaka, Bangladesh</span></div>
+          <p class="meta">Battery Low Interactive</p>
+          <ul>
+            <li>Developed Petty, a cross-platform Flutter application for pet adoption listings, lost-and-found reporting, in-app messaging and user interaction.</li>
+            <li>Integrated a machine-learning module for pet re-identification into the mobile app workflow to support pet matching and recovery.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="row">
+      <h2 class="label">Skills</h2>
+      <div class="skills">
+        <div><h3>Languages</h3><p>C, C++, Java, Python, JavaScript, SQL</p></div>
+        <div><h3>Frameworks</h3><p>React, React Native, Flutter, Spring Boot, Node.js, Express.js</p></div>
+        <div><h3>Databases</h3><p>MySQL, PostgreSQL, MongoDB, Firebase</p></div>
+        <div><h3>Data and ML</h3><p>NumPy, Pandas, Matplotlib, scikit-learn, data cleaning, exploratory data analysis, dashboards</p></div>
+        <div><h3>Tools</h3><p>GitHub, Google Colab, REST APIs, Postman, VS Code, Linux</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="row">
+      <h2 class="label">Education</h2>
+      <div class="entry">
+        <div class="head"><h3>B.Sc. in Computer Science and Engineering</h3><span class="meta">08/2022 – 09/2026</span></div>
+        <p>Islamic University of Technology (IUT), OIC · Gazipur, Bangladesh</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="activities">
+    <div class="row">
+      <h2 class="label">Activities</h2>
+      <div>
+        <article class="entry">
+          <div class="head"><h3>Competitive programming</h3></div>
+          <p>Participated in the ICPC Asia Dhaka Regional Preliminary Selection Contest, two junior programming contests (IUPC) and an intra-university hackathon.</p>
+        </article>
+        <article class="entry">
+          <div class="head"><h3>Event Management Executive</h3><span class="meta">2024 – 2025</span></div>
+          <p class="meta">IUT Computer Society</p>
+          <p>Supported the planning, coordination and running of student events and society activities.</p>
+        </article>
+        <article class="entry">
+          <div class="head"><h3>Volunteer</h3><span class="meta">2018 – 2019</span></div>
+          <p class="meta">Rajshahi College Alumni Society</p>
+          <p>Helped coordinate participant categories and manage a large alumni event held in 2019.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="github">
+    <div class="row">
+      <h2 class="label">On GitHub</h2>
+      <div>
+        <ul class="entry repos">
+          <li><a href="https://github.com/ZRuhit/Chess-Game" target="_blank" rel="noopener">Chess-Game</a><span class="lang">Java</span><span class="note">My first game in Java. Playable one versus one.</span></li>
+          <li><a href="https://github.com/ZRuhit/Lab-6-API-Express-and-MongoDB" target="_blank" rel="noopener">Lab-6-API-Express-and-MongoDB</a><span class="lang">JavaScript</span><span class="note">Lab work on a REST API with Express and MongoDB.</span></li>
+          <li><a href="https://github.com/ZRuhit/cse-4302" target="_blank" rel="noopener">cse-4302</a><span class="lang">C++</span></li>
+          <li><a href="https://github.com/ZRuhit/k.n_king_problems" target="_blank" rel="noopener">k.n_king_problems</a><span class="lang">C</span></li>
+        </ul>
+        <p class="more"><a href="https://github.com/ZRuhit?tab=repositories" target="_blank" rel="noopener">All 15 repositories on GitHub</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="row">
+      <h2 class="label">Contact</h2>
+      <div class="entry">
+        <h3>Open to opportunities</h3>
+        <p>For jobs, internships or collaboration, email is the quickest way to reach me.</p>
+        <p class="email-line">ruhithasan19@gmail.com</p>
+        <div class="actions">
+          <button class="btn" type="button" id="copy-email-2">Copy email</button>
+          <a class="btn ghost" href="https://github.com/ZRuhit" target="_blank" rel="noopener">GitHub profile</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Md Zubayer Haque Ruhit</footer>
+</main>
+
+<script>
+(function () {
+  var email = "ruhithasan19@gmail.com";
+  var status = document.getElementById("copy-status");
+  function select(el) {
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(el);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    } catch (e) {}
+  }
+  function copy() {
+    var done = function () { status.textContent = "Copied"; setTimeout(function () { status.textContent = ""; }, 2000); };
+    var fail = function () { select(document.getElementById("email-text")); status.textContent = "Press Ctrl+C to copy"; };
+    try {
+      navigator.clipboard.writeText(email).then(done, fail);
+    } catch (e) { fail(); }
+  }
+  ["copy-email", "copy-email-2"].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", copy);
+  });
+})();
+</script>
+
+</body>
+</html>
